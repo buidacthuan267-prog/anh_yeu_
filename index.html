@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wishes 🎄</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #205b48, #08251d 70%);
+    color: white;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+/* Tuyết */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Ánh sáng */
+.glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    background: rgba(255, 220, 120, .12);
+    filter: blur(80px);
+    border-radius: 50%;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Tiêu đề */
+.top-title {
+    color: #ffdf91;
+    font-size: 25px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px #ffcc66;
+}
+
+/* Nút mở */
+.open-btn {
+    background: linear-gradient(135deg, #d51f38, #9d1026);
+    color: white;
+    border: 2px solid #ffe09a;
+    padding: 17px 32px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 50, 60, .5);
+    transition: .3s;
+}
+
+.open-btn:hover {
+    transform: scale(1.08);
+}
+
+/* Phong bì */
+.envelope {
+    display: none;
+    width: 260px;
+    height: 170px;
+    background: #c51e35;
+    margin: 30px auto;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px #0006;
+    cursor: pointer;
+}
+
+.envelope.show {
+    display: block;
+    animation: appear .8s ease;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 95px solid #f04452;
+    transform-origin: top;
+    transition: .7s;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "🎄";
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 45px;
+}
+
+.envelope-text {
+    position: absolute;
+    top: 115%;
+    width: 100%;
+    color: #ffdf91;
+    font-size: 14px;
+}
+
+/* Thiệp */
+.card {
+    display: none;
+    background: #fffaf0;
+    color: #174b34;
+    padding: 22px;
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(255, 215, 120, .4);
+    animation: appear 1s ease;
+}
+
+.card.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.picture {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 4px solid #e8c779;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #c51e35;
+    margin: 20px 0;
+    text-shadow: 0 2px 5px #eec9a0;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.9;
+    padding: 0 5px;
+}
+
+.signature {
+    margin-top: 22px;
+    font-size: 21px;
+    font-weight: bold;
+    color: #c51e35;
+}
+
+.music-btn {
+    margin-top: 22px;
+    padding: 12px 24px;
+    border: none;
+    background: #17603d;
+    color: white;
+    font-size: 15px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.music-btn:hover {
+    background: #c51e35;
+}
+
+.footer {
+    color: #f6d98d;
+    font-size: 13px;
+    margin-top: 28px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="container">
+
+    <div class="top-title">
+        🎄 Merry Christmas 🎄
+    </div>
+
+    <button class="open-btn" id="openBtn">
+        🎁 Click vào đây để mở 🎵
+    </button>
+
+    <div class="envelope" id="envelope">
+        <div class="envelope-text">
+            Chạm vào phong bì để mở thư ❤️
+        </div>
+    </div>
+
+    <div class="card" id="card">
+
+        <img
+            class="picture"
+            src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=900"
+            alt="Không khí Giáng Sinh"
+        >
+
+        <h1>Merry Christmas 🎅</h1>
+
+        <div class="message">
+            Sắp đến ngày lễ Giáng Sinh rồi,
+            trời đã bắt đầu lạnh rùi bạn nhớ mặc áo ấm vào nhaaaaa ♡!
+
+            <br><br>
+
+            Gửi bạn một vài lời chúc nho nhỏ.
+
+            Chúc bạn có một Giáng Sinh an lành,
+            ấm áp, ngập tràn những yêu thương
+            và cùng những điều hạnh phúc nhất.
+
+            <br><br>
+
+            Mong bạn sẽ luôn nở nụ cười xinh trên môi,
+            mọi điều tốt đẹp sẽ đến với bạn.
+            Chúc bạn có một mùa Noel thật đáng nhớ!
+
+        </div>
+
+        <div class="signature">
+            🎄 GIÁNG SINH VUI VẺ 🎄
+        </div>
+
+        <button class="music-btn" id="musicBtn">
+            🔊 Bật nhạc Noel
+        </button>
+
+    </div>
+
+    <div class="footer">
+        Made with ❤️ for Christmas
+    </div>
+
+</div>
+
+<!-- Nhạc: chỉ phát khi người dùng nhấn nút -->
+<audio
+    id="music"
+    preload="none"
+    loop
+    src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+
+// ========================
+// HIỆU ỨNG TUYẾT RƠI
+// ========================
+
+for (let i = 0; i < 50; i++) {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = Math.random() * 8 + "s";
+    snow.style.opacity = Math.random();
+
+    document.body.appendChild(snow);
+}
+
+// ========================
+// MỞ PHONG BÌ
+// ========================
+
+const openBtn = document.getElementById("openBtn");
+const envelope = document.getElementById("envelope");
+const card = document.getElementById("card");
+
+openBtn.addEventListener("click", function() {
+    openBtn.style.display = "none";
+    envelope.classList.add("show");
+});
+
+envelope.addEventListener("click", function() {
+
+    envelope.classList.add("open");
+
+    setTimeout(function() {
+        envelope.style.display = "none";
+        card.classList.add("show");
+    }, 700);
+
+});
+
+// ========================
+// ĐIỀU KHIỂN NHẠC
+// ========================
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+let isLoading = false;
+
+// Chỉ gọi play khi nhấn nút.
+// Không gọi pause khi yêu cầu play còn đang chờ.
+musicBtn.addEventListener("click", function() {
+
+    if (isLoading) return;
+
+    if (!music.paused) {
+        music.pause();
+        musicBtn.textContent = "🔊 Bật nhạc Noel";
+        return;
+    }
+
+    isLoading = true;
+    musicBtn.textContent = "⏳ Đang tải nhạc...";
+
+    const playRequest = music.play();
+
+    if (playRequest !== undefined) {
+        playRequest
+            .then(function() {
+                musicBtn.textContent = "🔇 Tắt nhạc";
+            })
+            .catch(function(error) {
+                musicBtn.textContent = "🔊 Thử bật nhạc lại";
+
+                if (error.name !== "AbortError") {
+                    console.log("Lỗi phát nhạc:", error);
+                }
+            })
+            .finally(function() {
+                isLoading = false;
+            });
+    } else {
+        isLoading = false;
+    }
+
+});
+
+// Đồng bộ nút theo trạng thái thực tế
+
+music.addEventListener("playing", function() {
+    musicBtn.textContent = "🔇 Tắt nhạc";
+});
+
+music.addEventListener("pause", function() {
+    musicBtn.textContent = "🔊 Bật nhạc Noel";
+});
+
+music.addEventListener("error", function() {
+    musicBtn.textContent = "🔊 Không tải được nhạc";
+});
+
+</script>
+
+</body>
+</html>
